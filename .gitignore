@@ -1,0 +1,18 @@
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Node modules (if using npm in future)
+node_modules/
+package-lock.json
+
+# Test files
+test-*.html
+
+# Temporary files
+*.tmp
+.env
