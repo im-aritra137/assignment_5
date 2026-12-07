@@ -89,6 +89,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (normalized.includes("bug")) return "fa-bug";
     if (normalized.includes("help")) return "fa-life-ring";
     if (normalized.includes("enhancement")) return "fa-wand-magic-sparkles";
+    if (normalized.includes("documentation")) return "fa-book";
+    if (normalized.includes("good first")) return "fa-star";
+    if (normalized.includes("feature")) return "fa-lightbulb";
+    if (normalized.includes("urgent")) return "fa-exclamation";
     return "fa-tag";
   }
 
