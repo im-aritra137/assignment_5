@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Issues Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <section id="login-section" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <i class="fa-brands fa-github login-github" aria-hidden="true"></i>
+        <h1>GitHub Issues Tracker</h1>
+        <p>Sign in to manage your issues</p>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <div class="field-group">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="Enter Username" autocomplete="username" required>
+          <small>Default: admin</small>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Enter Password" autocomplete="current-password" required>
+          <small>Default: admin123</small>
+        </div>
+
+        <button class="primary-button login-submit" type="submit">Sign In</button>
+        <p id="login-error" class="error-message" role="alert"></p>
+      </form>
+
+      <div class="or-divider"><span>OR</span></div>
+      <div class="demo-area">
+        <p>Demo Credentials:</p>
+        <div class="demo-box">
+          <strong>Username:</strong> admin<br>
+          <strong>Password:</strong> admin123
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN DASHBOARD -->
+  <main id="main-section" class="hidden">
+    <header class="top-nav">
+      <div class="nav-inner">
+        <a class="brand" href="#" aria-label="GitHub Issues Tracker home">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span>GitHub Issues Tracker</span>
+        </a>
+
+        <div class="nav-actions">
+          <label class="search-box" for="search-issues">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="search-issues" type="search" placeholder="Search issues..." autocomplete="off">
+            <button id="clear-search" type="button" class="clear-search hidden" aria-label="Clear search">×</button>
+          </label>
+          <button id="new-issue-btn" class="primary-button new-issue-button" type="button">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>New Issue</span>
+          </button>
+          <button id="logout-btn" class="logout-button" type="button" title="Log out" aria-label="Log out">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="dashboard-shell">
+      <div class="filter-panel" role="tablist" aria-label="Filter issues">
+        <button class="tab-btn active-tab" data-tab="all" type="button" role="tab" aria-selected="true">All</button>
+        <button class="tab-btn" data-tab="open" type="button" role="tab" aria-selected="false">Open</button>
+        <button class="tab-btn" data-tab="closed" type="button" role="tab" aria-selected="false">Closed</button>
+      </div>
+
+      <section class="issues-panel" aria-label="Issues">
+        <div class="issues-panel-header">
+          <div class="issues-heading">
+            <div class="issues-heading-icon"><i class="fa-solid fa-aperture" aria-hidden="true"></i></div>
+            <div>
+              <h2><span id="issues-total">0</span> Issues</h2>
+              <p>Track and manage your project issues</p>
+            </div>
+          </div>
+
+          <div class="legend">
+            <span><i class="legend-dot open-dot"></i>Open</span>
+            <span><i class="legend-dot closed-dot"></i>Closed</span>
+          </div>
+        </div>
+
+        <div id="issues-container" class="issues-grid" aria-live="polite">
+          <div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i><span>Loading issues...</span></div>
+        </div>
+        <p id="result-count" class="result-count"></p>
+      </section>
+    </section>
+  </main>
+
+  <!-- ISSUE DETAILS MODAL -->
+  <div id="issue-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <article class="issue-modal">
+      <div class="modal-topline">
+        <h2 id="modal-title">Issue title</h2>
+        <button id="close-modal-icon" class="modal-x" type="button" aria-label="Close details">×</button>
+      </div>
+      <div id="modal-meta" class="modal-meta"></div>
+      <div id="modal-labels" class="label-list modal-labels"></div>
+      <p id="modal-description" class="modal-description"></p>
+      <div class="detail-info">
+        <div>
+          <span>Assignee:</span>
+          <strong id="modal-assignee">Not assigned</strong>
+        </div>
+        <div>
+          <span>Priority:</span>
+          <strong id="modal-priority" class="priority-badge priority-high">High</strong>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="close-modal-button" class="primary-button" type="button">Close</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
