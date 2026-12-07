@@ -4,13 +4,7 @@
 
 ---
 
-## 📅 Deadline Information
 
-- **60 marks deadline:** 9th March, 2026 (11:59 pm ⏱️)
-- **50 marks:** No Deadline
-- **30 marks:** Any time after 9th March
-
----
 
 ## 🎯 Project Overview
 
