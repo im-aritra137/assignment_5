@@ -337,14 +337,19 @@ button { cursor: pointer; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 7px;
+  padding: 4px 8px;
   border: 1px solid;
   border-radius: 20px;
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1.2;
   font-weight: 600;
   text-transform: uppercase;
   white-space: nowrap;
+}
+.issue-label i {
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
 }
 .label-bug { color: #ef4444; background: #fff0f0; border-color: #ffcaca; }
 .label-help { color: #d88700; background: #fff8e5; border-color: #ffdf8a; }
